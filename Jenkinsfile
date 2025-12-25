@@ -1,21 +1,19 @@
 pipeline {
-    agent {
-        docker {
-            image 'maven:3.9.9-eclipse-temurin-17'
-            args '-v /root/.m2:/root/.m2'
-        }
-    }
+    agent any
 
     stages {
 
         stage('Build') {
             steps {
+                echo 'Build başlıyor'
+                sh 'mvn -version'
                 sh 'mvn clean compile'
             }
         }
 
         stage('JUnit URL Test') {
             steps {
+                echo 'JUnit testleri çalışıyor'
                 sh 'mvn test'
             }
             post {
@@ -39,7 +37,10 @@ pipeline {
 
     post {
         failure {
-            echo 'URL erişilemedi → Pipeline FAIL'
+            echo 'Pipeline başarısız oldu'
+        }
+        success {
+            echo 'Pipeline başarıyla tamamlandı'
         }
     }
 }
